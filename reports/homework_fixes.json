@@ -1,0 +1,37 @@
+[
+  {
+    "function": "square",
+    "line": 3,
+    "example": "square(3) returns 6; expected 9",
+    "old": "return n + n",
+    "replacement": "return n * n"
+  },
+  {
+    "function": "eligible",
+    "line": 8,
+    "example": "eligible(65) returns False; expected True",
+    "old": "return age > 65",
+    "replacement": "return age >= 65"
+  },
+  {
+    "function": "median",
+    "line": 15,
+    "example": "median([1, 5]) returns 5; expected 3",
+    "old": "return ordered[center]",
+    "replacement": "if not ordered:\n        return None\n    if len(ordered) % 2 == 0:\n        return (ordered[center - 1] + ordered[center]) / 2\n    return ordered[center]"
+  },
+  {
+    "function": "merge_ranges",
+    "line": 22,
+    "example": "[(1, 2), (2, 4)] should merge to [(1, 4)]",
+    "old": "start < merged[-1][1]",
+    "replacement": "start <= merged[-1][1]"
+  },
+  {
+    "function": "dependency_order",
+    "line": 34,
+    "example": "A reachable cycle must raise ValueError",
+    "old": "if node in done or node in active:\n            return",
+    "replacement": "if node in active:\n            raise ValueError(f\"Cycle at {node}\")\n        if node in done:\n            return"
+  }
+]
