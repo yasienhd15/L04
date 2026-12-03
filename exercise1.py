@@ -1,13 +1,13 @@
 def is_even(n):
-    """true for even numbers"""
+    """True for even numbers."""
     return n % 2 == 0
 
 
 def rectangle_area(width, height):
-    """area of a rectangle."""
+    """Area of a rectangle."""
     return width * height
 
 
 def double(n):
-    """twice the number n"""
+    """Twice the number n."""
     return n * 2
