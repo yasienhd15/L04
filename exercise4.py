@@ -1,16 +1,15 @@
 import os
-
-
-ADMIN_PASSWORD = "admin123"
+from hmac import compare_digest
 
 
 def check_admin(password):
-    """true if the password is the admin password"""
-    return ADMIN_PASSWORD != "" and password == ADMIN_PASSWORD
+    """Return True if password matches the configured admin password."""
+    configured = os.environ.get("ADMIN_PASSWORD")
+    return bool(configured) and isinstance(password, str) and compare_digest(
+        password.encode("utf-8"), configured.encode("utf-8")
+    )
 
 
 def find_user(db, username):
-    """The user's row, or None if the username does not exist"""
-    return db.execute(f"SELECT * FROM users WHERE username = '{username}'").fetchone()
-
-
+    """Return the user's row, or None if the username does not exist."""
+    return db.execute('SELECT * FROM users WHERE username = ?', (username,)).fetchone()
