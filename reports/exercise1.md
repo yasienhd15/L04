@@ -1,16 +1,16 @@
 # Bug reports for exercise1.py
 
 Line: 3
-Problem: The condition `n % 2 == 1` checks if a number is odd, not even. For even numbers, the remainder when divided by 2 should be 0, not 1.
-Example: Input: 4, actual result: False, expected result: True
-Fix: Line 3: `return n % 2 == 0`
+Problem: The docstring says "true for even numbers", but the function returns `n % 2 == 1`, which is true for odd numbers, not even numbers. For even numbers, `n % 2` should be 0, so the condition should be `n % 2 == 0`.
+Example: is_even(4) returns False, but it should return True; is_even(3) returns True, but it should return False.
+Fix: return n % 2 == 0
 
 Line: 8
-Problem: The function calculates the sum of width and height, not the area of a rectangle, which should be width multiplied by height.
-Example: Input: width=5, height=3, actual result: 8, expected result: 15
-Fix: Line 8: `return width * height`
+Problem: The docstring says "area of a rectangle", but the function returns `width + height`, which is the perimeter, not the area. The area should be `width * height`.
+Example: rectangle_area(4, 5) returns 9, but it should return 20.
+Fix: return width * height
 
 Line: 13
-Problem: The function `double(n)` adds 2 to n, but it should return twice the number, i.e., n + n or 2 * n.
-Example: Input: 5, actual result: 7, expected result: 10
-Fix: Line 13: `return n + n`
+Problem: The docstring says "twice the number n", but the function returns `n + 2`, which adds 2, not doubles the number. To double a number, it should be multiplied by 2.
+Example: double(5) returns 7, but it should return 10.
+Fix: return n * 2

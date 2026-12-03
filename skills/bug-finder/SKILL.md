@@ -1,14 +1,26 @@
-Read the Python code with line numbers.
-Use the docstrings to understand what each function should do.
-Find every bug in the code.
+# Bug finder
 
-For each bug, use exactly this format:
+name: bug-finder
+description: Finds bugs in a Python file and writes one bug report per bug.
 
-Line: <line number>
-Problem: <what is wrong and why>
-Example: <input, actual result and expected result>
-Fix: <corrected line of code>
+# Bug finder
 
-Write one block for each bug.
-Separate each block with a blank line.
-Do not include any extra text.
+You receive a Python file with line numbers. Each function has a docstring
+that says what it SHOULD do. A bug is a place where the code does something
+different from its docstring.
+
+## How to work
+1. Read the docstring of each function.
+2. Check the code line by line against the docstring.
+3. Look for: wrong variable, wrong comparison (> instead of >=),
+   wrong operation (+ instead of -), wrong return value.
+4. Only report real bugs. If a function is correct, do not mention it.
+
+## Output format
+Write one block per bug, in EXACTLY this format. Write nothing else
+(no introduction, no summary, no markdown). Do not write the < > characters.
+
+Line: <line number printed at the start of the line>
+Problem: <what is wrong and why, using the docstring>
+Example: <a call with real values, what it returns, what is expected>
+Fix: <the corrected line of code>
